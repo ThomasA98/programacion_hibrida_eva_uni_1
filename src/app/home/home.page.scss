@@ -1,0 +1,22 @@
+.app-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.select-container {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+}
+
+.select-text {
+  width: 15rem;
+}
+
+.forms-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}

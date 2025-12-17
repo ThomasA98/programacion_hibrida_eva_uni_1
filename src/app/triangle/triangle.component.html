@@ -1,0 +1,46 @@
+<div class="form-container">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Triángulo</ion-card-title>
+      <ion-card-subtitle>Perímetro</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content class="card-content">
+      El perimetro de un triángulo es la suma de las longitudes de sus tres lados. En otras palabras, es la medida total del contorno o borde del triangulo.
+      <img alt="Silhouette of mountains" src="../../assets/trianguloEscaleno.webp" />
+    </ion-card-content>
+  </ion-card>
+
+  <form [formGroup]="triangle" class="form">
+    <ion-input
+      label="Lado A cm"
+      formControlName="ladoA"
+      type="number"
+    ></ion-input>
+    <ion-text [hidden]="ladoA?.valid || ladoA?.pristine" class="danger-text">
+      Requerido y no el valor no puede ser negativo
+    </ion-text>
+    <ion-input
+      label="Lado B cm"
+      formControlName="ladoB"
+      type="number"
+  ></ion-input>
+  <ion-text [hidden]="ladoB?.valid || ladoB?.pristine" class="danger-text">
+      Requerido y no el valor no puede ser negativo
+    </ion-text>
+  <ion-input
+    label="Lado C cm"
+    formControlName="ladoC"
+    type="number"
+  ></ion-input>
+  <ion-text [hidden]="ladoC?.valid || ladoC?.pristine" class="danger-text">
+      Requerido y no el valor no puede ser negativo
+    </ion-text>
+
+    <ion-button (click)="calcularPerimetro()" type="button">Calcular el perímetro</ion-button>
+  </form>
+
+  <ion-text *ngIf="perimetro">
+    El perimetro es {{ perimetro }} cm
+  </ion-text>
+</div>
